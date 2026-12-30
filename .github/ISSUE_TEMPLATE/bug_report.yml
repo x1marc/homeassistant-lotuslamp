@@ -1,0 +1,49 @@
+name: Problem / Fehler melden
+description: Something does not work (English or German) / Etwas funktioniert nicht (Deutsch oder Englisch)
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version of the integration / Version der Integration
+      placeholder: 0.2.5
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version / Home-Assistant-Version
+      placeholder: 2026.12.0
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Bluetooth name of the lamp / Bluetooth-Name der Lampe
+      placeholder: ELK-BLEDOM
+    validations:
+      required: true
+  - type: input
+    id: receiver
+    attributes:
+      label: Bluetooth receiver / Bluetooth-Empfänger
+      placeholder: ESPHome proxy, USB adapter, Shelly
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what did you expect? / Was passiert, und was hast du erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics file / Diagnose-Datei
+      description: |
+        Devices & services → LotusLamp X → ⋮ → Download diagnostics, then drag the file in here.
+        Geräte & Dienste → LotusLamp X → ⋮ → Diagnose herunterladen, dann die Datei hier hineinziehen.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Lines with "lotuslamp" from the Home Assistant log. / Zeilen mit „lotuslamp“ aus dem Home-Assistant-Protokoll.
+      render: text

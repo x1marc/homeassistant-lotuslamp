@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "light": {
+      "lamp": {
+        "default": "mdi:led-strip-variant"
+      }
+    },
+    "number": {
+      "effect_speed": {
+        "default": "mdi:speedometer"
+      },
+      "transition": {
+        "default": "mdi:transition"
+      },
+      "step_rate": {
+        "default": "mdi:stairs"
+      }
+    },
+    "select": {
+      "channel_order": {
+        "default": "mdi:palette"
+      }
+    }
+  }
+}

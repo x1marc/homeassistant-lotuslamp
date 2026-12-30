@@ -1,0 +1,11 @@
+pytest-homeassistant-custom-component
+# habluetooth 10 dropped recover_adapter, which the test package still patches.
+habluetooth<10
+aiousbwatcher
+pyserial
+bluetooth-adapters
+bluetooth-auto-recovery
+bluetooth-data-tools
+dbus-fast; sys_platform == "linux"
+bleak
+bleak-retry-connector

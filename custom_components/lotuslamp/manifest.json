@@ -1,0 +1,22 @@
+{
+  "domain": "lotuslamp",
+  "name": "LotusLamp X",
+  "bluetooth": [
+    { "connectable": false, "local_name": "ELK*" },
+    { "connectable": false, "local_name": "MELK*" },
+    { "connectable": false, "local_name": "ELBU-O*" },
+    { "connectable": false, "local_name": "LED LIGHT STRIP*" },
+    { "connectable": false, "local_name": "YD-BLEDW*" },
+    { "connectable": false, "local_name": "HX6-BLEDWB*" }
+  ],
+  "codeowners": ["@x1marc"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/x1marc/homeassistant-lotuslamp",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/x1marc/homeassistant-lotuslamp/issues",
+  "loggers": ["custom_components.lotuslamp"],
+  "requirements": [],
+  "version": "0.2.5"
+}

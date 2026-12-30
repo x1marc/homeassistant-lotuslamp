@@ -1,0 +1,11 @@
+target-version = "py314"
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF012"]
+
+[lint.isort]
+force-sort-within-sections = true
+combine-as-imports = true
+known-first-party = ["homeassistant"]
+forced-separate = ["custom_components"]

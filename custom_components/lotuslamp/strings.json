@@ -1,0 +1,129 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Lamp found",
+        "description": "Do you want to add {name}? Close the LotusLamp X app first: a lamp accepts only one connection."
+      },
+      "user": {
+        "title": "Add a lamp",
+        "description": "Close the LotusLamp X app first: a lamp accepts only one connection.",
+        "data": {
+          "address": "Lamp"
+        },
+        "data_description": {
+          "address": "The last characters are the end of the Bluetooth address."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The connection failed. Close the LotusLamp X app and try again.",
+      "no_connection_path": "Only receivers that cannot connect, such as Shelly devices, see the lamp. An ESPHome Bluetooth proxy (active) or a Bluetooth adapter must be in range.",
+      "not_in_range": "No Bluetooth receiver sees the lamp. Check its power supply and close the LotusLamp X app."
+    },
+    "abort": {
+      "already_configured": "This lamp is already set up",
+      "already_in_progress": "This lamp is already being set up",
+      "no_devices_found": "No supported lamp found. Check that the lamp has power, that the LotusLamp X app is closed and that a Bluetooth receiver is in range.",
+      "not_supported": "This lamp is not supported"
+    }
+  },
+  "entity": {
+    "light": {
+      "lamp": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "No effect",
+              "breathing": "Breathing (chosen colour)",
+              "heartbeat": "Heartbeat (chosen colour)",
+              "candle": "Candle",
+              "fireplace": "Fireplace",
+              "rainbow": "Rainbow",
+              "aurora": "Northern lights",
+              "ocean": "Ocean",
+              "forest": "Forest",
+              "lava": "Lava",
+              "romance": "Romance",
+              "pastel": "Pastel colours",
+              "party": "Party",
+              "christmas": "Christmas",
+              "halloween": "Halloween",
+              "police": "Police",
+              "thunderstorm": "Thunderstorm",
+              "television": "Television",
+              "sunrise": "Sunrise",
+              "sunset": "Sunset",
+              "three_color_jumping_change": "Three colours: jump",
+              "seven_color_jumping_change": "Seven colours: jump",
+              "three_color_cross_fade": "Three colours: cross-fade",
+              "seven_color_cross_fade": "Seven colours: cross-fade",
+              "red_gradual_change": "Red: fade in and out",
+              "green_gradual_change": "Green: fade in and out",
+              "blue_gradual_change": "Blue: fade in and out",
+              "yellow_gradual_change": "Yellow: fade in and out",
+              "cyan_gradual_change": "Cyan: fade in and out",
+              "purple_gradual_change": "Purple: fade in and out",
+              "white_gradual_change": "White: fade in and out",
+              "red_green_cross_fade": "Red and green: cross-fade",
+              "red_blue_cross_fade": "Red and blue: cross-fade",
+              "green_blue_cross_fade": "Green and blue: cross-fade",
+              "seven_color_strobe_flash": "Seven colours: strobe",
+              "red_strobe_flash": "Red: strobe",
+              "green_strobe_flash": "Green: strobe",
+              "blue_strobe_flash": "Blue: strobe",
+              "yellow_strobe_flash": "Yellow: strobe",
+              "cyan_strobe_flash": "Cyan: strobe",
+              "purple_strobe_flash": "Purple: strobe",
+              "white_strobe_flash": "White: strobe",
+              "seven_color_mix": "Seven colours: mix",
+              "three_color_blink": "Three colours: blink",
+              "party_blink": "Party (lamp)",
+              "green_blue_gradient": "Green and blue: gradient",
+              "seven_color_blink": "Seven colours: blink"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "effect_speed": {
+        "name": "Effect speed"
+      },
+      "transition": {
+        "name": "Transition time"
+      },
+      "step_rate": {
+        "name": "Transition steps per second"
+      }
+    },
+    "select": {
+      "channel_order": {
+        "name": "Colour order",
+        "state": {
+          "rgb": "RGB",
+          "rbg": "RBG",
+          "grb": "GRB",
+          "gbr": "GBR",
+          "brg": "BRG",
+          "bgr": "BGR"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "{name}: The connection failed ({error}). Close the LotusLamp X app and try again."
+    },
+    "no_connection_path": {
+      "message": "{name}: Only receivers that cannot connect, such as Shelly devices, see the lamp. An ESPHome Bluetooth proxy (active) or a Bluetooth adapter must be in range."
+    },
+    "not_in_range": {
+      "message": "{name}: No Bluetooth receiver sees the lamp. Check its power supply and close the LotusLamp X app."
+    },
+    "not_supported": {
+      "message": "The lamp {name} is not supported."
+    }
+  }
+}

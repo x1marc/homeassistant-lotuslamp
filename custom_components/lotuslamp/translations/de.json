@@ -1,0 +1,129 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Lampe gefunden",
+        "description": "Möchtest du {name} hinzufügen? Schließe vorher die App LotusLamp X: Eine Lampe nimmt nur eine Verbindung an."
+      },
+      "user": {
+        "title": "Lampe hinzufügen",
+        "description": "Schließe vorher die App LotusLamp X: Eine Lampe nimmt nur eine Verbindung an.",
+        "data": {
+          "address": "Lampe"
+        },
+        "data_description": {
+          "address": "Die letzten Zeichen sind das Ende der Bluetooth-Adresse."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die Verbindung ist fehlgeschlagen. Schließe die App LotusLamp X und versuche es noch einmal.",
+      "no_connection_path": "Nur Empfänger ohne Verbindungsfunktion, zum Beispiel Shellys, sehen die Lampe. In Reichweite muss ein ESPHome-Bluetooth-Proxy (aktiv) oder ein Bluetooth-Adapter sein.",
+      "not_in_range": "Kein Bluetooth-Empfänger sieht die Lampe. Prüfe die Stromversorgung und schließe die App LotusLamp X."
+    },
+    "abort": {
+      "already_configured": "Diese Lampe ist schon eingerichtet",
+      "already_in_progress": "Diese Lampe wird gerade eingerichtet",
+      "no_devices_found": "Keine unterstützte Lampe gefunden. Prüfe, ob die Lampe Strom hat, die App LotusLamp X geschlossen ist und ein Bluetooth-Empfänger in Reichweite ist.",
+      "not_supported": "Diese Lampe wird nicht unterstützt"
+    }
+  },
+  "entity": {
+    "light": {
+      "lamp": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "Kein Effekt",
+              "breathing": "Atmen (gewählte Farbe)",
+              "heartbeat": "Herzschlag (gewählte Farbe)",
+              "candle": "Kerze",
+              "fireplace": "Kaminfeuer",
+              "rainbow": "Regenbogen",
+              "aurora": "Polarlicht",
+              "ocean": "Ozean",
+              "forest": "Wald",
+              "lava": "Lava",
+              "romance": "Romantik",
+              "pastel": "Pastellfarben",
+              "party": "Party",
+              "christmas": "Weihnachten",
+              "halloween": "Halloween",
+              "police": "Polizei",
+              "thunderstorm": "Gewitter",
+              "television": "Fernseher",
+              "sunrise": "Sonnenaufgang",
+              "sunset": "Sonnenuntergang",
+              "three_color_jumping_change": "Drei Farben: springen",
+              "seven_color_jumping_change": "Sieben Farben: springen",
+              "three_color_cross_fade": "Drei Farben: überblenden",
+              "seven_color_cross_fade": "Sieben Farben: überblenden",
+              "red_gradual_change": "Rot: auf- und abblenden",
+              "green_gradual_change": "Grün: auf- und abblenden",
+              "blue_gradual_change": "Blau: auf- und abblenden",
+              "yellow_gradual_change": "Gelb: auf- und abblenden",
+              "cyan_gradual_change": "Cyan: auf- und abblenden",
+              "purple_gradual_change": "Lila: auf- und abblenden",
+              "white_gradual_change": "Weiß: auf- und abblenden",
+              "red_green_cross_fade": "Rot und Grün: überblenden",
+              "red_blue_cross_fade": "Rot und Blau: überblenden",
+              "green_blue_cross_fade": "Grün und Blau: überblenden",
+              "seven_color_strobe_flash": "Sieben Farben: Blitzlicht",
+              "red_strobe_flash": "Rot: Blitzlicht",
+              "green_strobe_flash": "Grün: Blitzlicht",
+              "blue_strobe_flash": "Blau: Blitzlicht",
+              "yellow_strobe_flash": "Gelb: Blitzlicht",
+              "cyan_strobe_flash": "Cyan: Blitzlicht",
+              "purple_strobe_flash": "Lila: Blitzlicht",
+              "white_strobe_flash": "Weiß: Blitzlicht",
+              "seven_color_mix": "Sieben Farben: Mix",
+              "three_color_blink": "Drei Farben: blinken",
+              "party_blink": "Party (Lampe)",
+              "green_blue_gradient": "Grün und Blau: Verlauf",
+              "seven_color_blink": "Sieben Farben: blinken"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "effect_speed": {
+        "name": "Effektgeschwindigkeit"
+      },
+      "transition": {
+        "name": "Übergangszeit"
+      },
+      "step_rate": {
+        "name": "Übergangsschritte pro Sekunde"
+      }
+    },
+    "select": {
+      "channel_order": {
+        "name": "Farbreihenfolge",
+        "state": {
+          "rgb": "RGB",
+          "rbg": "RBG",
+          "grb": "GRB",
+          "gbr": "GBR",
+          "brg": "BRG",
+          "bgr": "BGR"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "{name}: Die Verbindung ist fehlgeschlagen ({error}). Schließe die App LotusLamp X und versuche es noch einmal."
+    },
+    "no_connection_path": {
+      "message": "{name}: Nur Empfänger ohne Verbindungsfunktion, zum Beispiel Shellys, sehen die Lampe. In Reichweite muss ein ESPHome-Bluetooth-Proxy (aktiv) oder ein Bluetooth-Adapter sein."
+    },
+    "not_in_range": {
+      "message": "{name}: Kein Bluetooth-Empfänger sieht die Lampe. Prüfe die Stromversorgung und schließe die App LotusLamp X."
+    },
+    "not_supported": {
+      "message": "Die Lampe {name} wird nicht unterstützt."
+    }
+  }
+}
