@@ -266,3 +266,12 @@ async def test_reason_of_failure(hass, lamp, entry) -> None:
     with pytest.raises(HomeAssistantError) as err:
         await _call(hass, "turn_on")
     assert err.value.translation_placeholders["error"] == "no free slot"
+
+
+async def test_weak_signal(hass, lamp, entry) -> None:
+    """The message contains the strength of the signal."""
+    lamp.connect_error = BleakError("gone")
+    lamp.rssi = -87
+    with pytest.raises(HomeAssistantError) as err:
+        await _call(hass, "turn_on")
+    assert "-87 dBm" in str(err.value)

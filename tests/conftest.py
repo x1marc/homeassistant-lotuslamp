@@ -28,6 +28,7 @@ class FakeLamp:
         """Start with a lamp in range of a receiver that can connect."""
         self.present = True
         self.can_connect = True
+        self.rssi = -60
         self.connect_error: Exception | None = None
         self.failing_writes = 0
         self.has_characteristic = True
@@ -129,6 +130,14 @@ def lamp() -> Generator[FakeLamp]:
             f"{base}.bluetooth.async_ble_device_from_address",
             lambda hass, address, connectable=True: (
                 SimpleNamespace(address=address)
+                if present(hass, address, connectable)
+                else None
+            ),
+        ),
+        patch(
+            f"{base}.bluetooth.async_last_service_info",
+            lambda hass, address, connectable=True: (
+                SimpleNamespace(rssi=fake.rssi)
                 if present(hass, address, connectable)
                 else None
             ),

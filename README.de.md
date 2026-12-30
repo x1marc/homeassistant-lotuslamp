@@ -222,7 +222,8 @@ data:
 |---|---|
 | Die Lampe wird nicht gefunden | Stromversorgung prüfen, App auf allen Handys schließen, Empfänger näher an die Lampe stellen. |
 | *„Nur Empfänger ohne Verbindungsfunktion … sehen die Lampe“* | Nur ein Shelly oder ein passiver Proxy ist in Reichweite. Stell einen ESPHome-Proxy mit `active: true` in die Nähe. |
-| *„Die Verbindung ist fehlgeschlagen“* | App schließen und noch einmal versuchen. Der Grund steht in Klammern. Passiert es oft, ist meist der Empfang zu schwach oder alle Plätze am Proxy sind belegt. |
+| *„… der Empfang zu schwach ist“* | Proxy oder Adapter näher an die Lampe stellen oder einen zweiten Proxy nehmen. Gut sind -75 dBm oder besser (näher an 0). |
+| *„Die Verbindung ist fehlgeschlagen“* | App schließen und noch einmal versuchen. Der Grund steht in Klammern, zum Beispiel dass alle Plätze am Proxy belegt sind. |
 | Rot, Grün und Blau sind vertauscht | Die *Farbreihenfolge* ändern, bis die Farben stimmen. |
 | Übergänge ruckeln | Siehe [Übergänge](#übergänge). |
 

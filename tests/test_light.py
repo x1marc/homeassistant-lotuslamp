@@ -3,6 +3,7 @@
 from datetime import timedelta
 
 from bleak.exc import BleakError
+from bleak_retry_connector import BleakOutOfConnectionSlotsError
 import pytest
 from pytest_homeassistant_custom_component.common import (
     async_fire_time_changed,
@@ -142,6 +143,15 @@ async def test_write_is_repeated(hass, lamp, entry) -> None:
         ({"present": False}, "not_in_range"),
         ({"connect_error": BleakError("x")}, "cannot_connect"),
         ({"connect_error": TimeoutError()}, "cannot_connect"),
+        ({"connect_error": BleakError("x"), "rssi": -87}, "weak_signal"),
+        ({"failing_writes": 99, "rssi": -80}, "weak_signal"),
+        ({"connect_error": BleakError("x"), "rssi": -79}, "cannot_connect"),
+        # The reception is weak, but not the reason
+        ({"has_characteristic": False, "rssi": -87}, "cannot_connect"),
+        (
+            {"connect_error": BleakOutOfConnectionSlotsError("x"), "rssi": -87},
+            "cannot_connect",
+        ),
         ({"has_characteristic": False}, "cannot_connect"),
         ({"failing_writes": 99}, "cannot_connect"),
     ],

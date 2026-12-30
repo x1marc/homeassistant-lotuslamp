@@ -75,6 +75,7 @@ async def test_discovery(hass, lamp) -> None:
         ({"can_connect": False}, "no_connection_path"),
         ({"present": False}, "not_in_range"),
         ({"connect_error": BleakError("x")}, "cannot_connect"),
+        ({"connect_error": BleakError("x"), "rssi": -87}, "weak_signal"),
     ],
 )
 async def test_error_and_recovery(hass, lamp, change, error) -> None:

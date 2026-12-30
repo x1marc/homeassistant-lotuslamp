@@ -20,7 +20,8 @@
     "error": {
       "cannot_connect": "Die Verbindung ist fehlgeschlagen. Schließe die App LotusLamp X und versuche es noch einmal.",
       "no_connection_path": "Nur Empfänger ohne Verbindungsfunktion, zum Beispiel Shellys, sehen die Lampe. In Reichweite muss ein ESPHome-Bluetooth-Proxy (aktiv) oder ein Bluetooth-Adapter sein.",
-      "not_in_range": "Kein Bluetooth-Empfänger sieht die Lampe. Prüfe die Stromversorgung und schließe die App LotusLamp X."
+      "not_in_range": "Kein Bluetooth-Empfänger sieht die Lampe. Prüfe die Stromversorgung und schließe die App LotusLamp X.",
+      "weak_signal": "Die Verbindung ist fehlgeschlagen, wahrscheinlich weil der Empfang zu schwach ist. Stell den ESPHome-Bluetooth-Proxy oder den Bluetooth-Adapter näher an die Lampe. Ein Shelly hilft nicht, er kann nur zuhören."
     },
     "abort": {
       "already_configured": "Diese Lampe ist schon eingerichtet",
@@ -124,6 +125,9 @@
     },
     "not_supported": {
       "message": "Die Lampe {name} wird nicht unterstützt."
+    },
+    "weak_signal": {
+      "message": "{name}: Die Verbindung ist fehlgeschlagen, wahrscheinlich weil der Empfang zu schwach ist ({rssi} dBm, gut sind -75 dBm oder besser). Stell den ESPHome-Bluetooth-Proxy oder den Bluetooth-Adapter näher an die Lampe. Ein Shelly hilft nicht, er kann nur zuhören."
     }
   }
 }

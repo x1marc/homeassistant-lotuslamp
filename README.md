@@ -222,7 +222,8 @@ data:
 |---|---|
 | The lamp is not found | Check its power supply, close the app on all phones and move a receiver closer. |
 | *"Only receivers that cannot connect … see the lamp"* | Only a Shelly or a passive proxy is in range. Put an ESPHome proxy with `active: true` near the lamp. |
-| *"The connection failed"* | Close the app and try again. The reason is in brackets. If it happens often, reception is usually too weak or all slots of the proxy are in use. |
+| *"… the signal is too weak"* | Move the proxy or adapter closer to the lamp, or add a second proxy. Aim for -75 dBm or better (closer to 0). |
+| *"The connection failed"* | Close the app and try again. The reason is in brackets, for example that all slots of the proxy are in use. |
 | Red, green and blue are mixed up | Change the *Colour order* until the colours are right. |
 | Transitions stutter | See [Transitions](#transitions). |
 

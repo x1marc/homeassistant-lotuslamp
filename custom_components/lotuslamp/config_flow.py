@@ -17,6 +17,7 @@ from .device import (
     LampDevice,
     NoConnectionPathError,
     NotInRangeError,
+    WeakSignalError,
 )
 from .protocol import model_from_name
 
@@ -48,6 +49,8 @@ class LotusLampConfigFlow(ConfigFlow, domain=DOMAIN):
             return "no_connection_path"
         except NotInRangeError:
             return "not_in_range"
+        except WeakSignalError:
+            return "weak_signal"
         except CannotConnectError:
             return "cannot_connect"
         finally:

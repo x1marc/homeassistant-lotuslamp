@@ -20,7 +20,8 @@
     "error": {
       "cannot_connect": "The connection failed. Close the LotusLamp X app and try again.",
       "no_connection_path": "Only receivers that cannot connect, such as Shelly devices, see the lamp. An ESPHome Bluetooth proxy (active) or a Bluetooth adapter must be in range.",
-      "not_in_range": "No Bluetooth receiver sees the lamp. Check its power supply and close the LotusLamp X app."
+      "not_in_range": "No Bluetooth receiver sees the lamp. Check its power supply and close the LotusLamp X app.",
+      "weak_signal": "The connection failed, probably because the signal is too weak. Move the ESPHome Bluetooth proxy or the Bluetooth adapter closer to the lamp. A Shelly does not help, it can only listen."
     },
     "abort": {
       "already_configured": "This lamp is already set up",
@@ -124,6 +125,9 @@
     },
     "not_supported": {
       "message": "The lamp {name} is not supported."
+    },
+    "weak_signal": {
+      "message": "{name}: The connection failed, probably because the signal is too weak ({rssi} dBm; -75 dBm or better is good). Move the ESPHome Bluetooth proxy or the Bluetooth adapter closer to the lamp. A Shelly does not help, it can only listen."
     }
   }
 }

@@ -12,6 +12,7 @@ from bleak.exc import BleakError
 from bleak_retry_connector import (
     BLEAK_RETRY_EXCEPTIONS,
     BleakClientWithServiceCache,
+    BleakOutOfConnectionSlotsError,
     establish_connection,
 )
 
@@ -31,17 +32,19 @@ _LOGGER = logging.getLogger(__name__)
 # a proxy only has a few of them. So it is given up soon after the last command.
 IDLE_DISCONNECT_SECONDS = 30
 _WRITE_ATTEMPTS = 2
+# Below this many dBm, connections often fail although the lamp is still heard
+WEAK_SIGNAL = -80
 
 
 class LampError(HomeAssistantError):
     """The lamp could not be reached."""
 
-    def __init__(self, key: str, name: str, error: str = "") -> None:
+    def __init__(self, key: str, name: str, **placeholders: str) -> None:
         """Use a translated message."""
         super().__init__(
             translation_domain=DOMAIN,
             translation_key=key,
-            translation_placeholders={"name": name, "error": error},
+            translation_placeholders={"name": name, **placeholders},
         )
 
 
@@ -66,7 +69,23 @@ class CannotConnectError(LampError):
 
     def __init__(self, name: str, err: Exception) -> None:
         """Set the message."""
-        super().__init__("cannot_connect", name, str(err) or type(err).__name__)
+        super().__init__("cannot_connect", name, error=str(err) or type(err).__name__)
+
+
+class WeakSignalError(LampError):
+    """The connection failed, most likely because the lamp is too far away."""
+
+    def __init__(self, name: str, rssi: int) -> None:
+        """Set the message."""
+        super().__init__("weak_signal", name, rssi=str(rssi))
+
+
+class _MissingCharacteristicError(BleakError):
+    """The lamp was reached, but does not offer what is needed."""
+
+    def __init__(self) -> None:
+        """Set the message."""
+        super().__init__("Command characteristic is missing")
 
 
 class LampDevice:
@@ -172,7 +191,7 @@ class LampDevice:
                         _LOGGER.debug("%s: write failed: %s", self.name, err)
                         await self._async_close()
                         if attempt == _WRITE_ATTEMPTS:
-                            raise CannotConnectError(self.name, err) from err
+                            raise self._connection_error(err) from err
                     else:
                         return
             finally:
@@ -181,12 +200,24 @@ class LampDevice:
                         self._hass, IDLE_DISCONNECT_SECONDS, self._async_idle
                     )
 
+    def _connection_error(self, err: Exception) -> LampError:
+        """Blame the reception only if it is weak and nothing else explains the error."""
+        if not isinstance(
+            err, (BleakOutOfConnectionSlotsError, _MissingCharacteristicError)
+        ):
+            seen = bluetooth.async_last_service_info(
+                self._hass, self.address, connectable=True
+            )
+            if seen is not None and seen.rssi <= WEAK_SIGNAL:
+                return WeakSignalError(self.name, seen.rssi)
+        return CannotConnectError(self.name, err)
+
     async def _async_write(
         self, client: BleakClientWithServiceCache, frame: bytes, pause: float
     ) -> None:
         characteristic = client.services.get_characteristic(CHARACTERISTIC_UUID)
         if characteristic is None:
-            raise BleakError("Command characteristic is missing")
+            raise _MissingCharacteristicError
         _LOGGER.debug("%s: sending %s", self.name, frame.hex(" "))
         await client.write_gatt_char(
             characteristic,
@@ -227,7 +258,7 @@ class LampDevice:
             if characteristic is None:
                 # The cached list may be out of date, read it again next time.
                 await client.clear_cache()
-                raise BleakError("Command characteristic is missing")
+                raise _MissingCharacteristicError
             self._client = client
             self.write_properties = list(characteristic.properties)
             # The app does this too; some lamps ignore commands before it.
@@ -243,7 +274,7 @@ class LampDevice:
             _LOGGER.debug("%s: connection failed: %s", self.name, err)
             self._client = client
             await self._async_close()
-            raise CannotConnectError(self.name, err) from err
+            raise self._connection_error(err) from err
         return client
 
     def _on_disconnect(self, client: BleakClientWithServiceCache) -> None:
