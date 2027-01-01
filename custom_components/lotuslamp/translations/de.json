@@ -116,6 +116,26 @@
       "show_errors": {
         "name": "Fehlermeldungen anzeigen"
       }
+    },
+    "sensor": {
+      "signal_strength": {
+        "name": "Signalstärke",
+        "state_attributes": {
+          "receiver": {
+            "name": "Empfänger"
+          }
+        }
+      },
+      "reception": {
+        "name": "Empfang",
+        "state": {
+          "very_good": "Sehr gut",
+          "good": "Gut",
+          "borderline": "Grenzwertig",
+          "weak": "Schwach",
+          "unreachable": "Nicht erreichbar"
+        }
+      }
     }
   },
   "exceptions": {

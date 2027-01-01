@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import datetime
 import logging
 from typing import Any
@@ -88,6 +89,14 @@ class _MissingCharacteristicError(BleakError):
         super().__init__("Command characteristic is missing")
 
 
+@dataclass(frozen=True, slots=True)
+class Signal:
+    """How well a receiver hears the lamp."""
+
+    rssi: int
+    receiver: str
+
+
 class LampDevice:
     """Sends commands to one lamp and tracks whether it is in range."""
 
@@ -110,6 +119,7 @@ class LampDevice:
         self.write_properties: list[str] = []
         self.last_transition: dict[str, Any] = {}
         self.animating = False
+        self._signal: Signal | None = None
         self._client: BleakClientWithServiceCache | None = None
         self._lock = asyncio.Lock()
         self._cancel_idle: CALLBACK_TYPE | None = None
@@ -124,6 +134,25 @@ class LampDevice:
     def available(self) -> bool:
         """Return whether the lamp is around; it is silent while connected."""
         return self.present or self.connected
+
+    @property
+    def signal(self) -> Signal | None:
+        """Return the best receiver that can connect, None if none hears the lamp.
+
+        The lamp is silent while connected, so the last value stays until then.
+        """
+        if not self.connected:
+            self._signal = max(
+                (
+                    Signal(seen.advertisement.rssi, seen.scanner.name)
+                    for seen in bluetooth.async_scanner_devices_by_address(
+                        self._hass, self.address, connectable=True
+                    )
+                ),
+                key=lambda signal: signal.rssi,
+                default=None,
+            )
+        return self._signal
 
     @callback
     def async_start(self) -> CALLBACK_TYPE:

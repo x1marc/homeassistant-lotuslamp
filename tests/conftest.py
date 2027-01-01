@@ -142,6 +142,17 @@ def lamp() -> Generator[FakeLamp]:
                 else None
             ),
         ),
+        patch(
+            f"{base}.bluetooth.async_scanner_devices_by_address",
+            lambda hass, address, connectable=True: [
+                SimpleNamespace(
+                    scanner=SimpleNamespace(name=name, connectable=True),
+                    advertisement=SimpleNamespace(rssi=rssi),
+                )
+                for name, rssi in (("far", fake.rssi - 9), ("near", fake.rssi))
+                if connectable and present(hass, address, connectable)
+            ],
+        ),
         patch(f"{base}.bluetooth.async_register_callback", register),
         patch(f"{base}.bluetooth.async_track_unavailable", track),
         patch(f"{base}.establish_connection", fake.connect),

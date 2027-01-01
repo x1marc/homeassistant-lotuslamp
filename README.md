@@ -108,6 +108,20 @@ Every lamp is added on its own. The last characters of the name are the end of i
 | **Transition steps per second** | How finely a transition is divided | 5–40 | 30 |
 | **Colour order** | Corrects lamps that mix up red, green and blue. The lamp remembers it. | RGB, RBG, GRB, GBR, BRG, BGR | |
 | **Show error messages** | Shows a message in Home Assistant when the lamp cannot be reached. The log always has it. | on/off | off |
+| **Signal strength** | How well the lamp is received, updated every minute. The attribute *Receiver* names the proxy or adapter. | dBm | |
+| **Reception** | The same in words, see below | | |
+
+Both sensors look at the best receiver that can also **switch** the lamp. Shellys do not count.
+
+| Reception | Signal strength | |
+|---|---|---|
+| Very good | -65 dBm or better | |
+| Good | -66 to -75 dBm | |
+| Borderline | -76 to -79 dBm | Switching may fail now and then |
+| Weak | -80 dBm or less | Connections often fail, move the proxy closer |
+| Unreachable | | No receiver that can switch hears the lamp |
+
+While Home Assistant is connected to a lamp, the lamp is silent and the last value stays.
 
 Which entities you get depends on the lamp. A pure white lamp has no colour order, for example.
 

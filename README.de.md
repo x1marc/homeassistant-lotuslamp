@@ -108,6 +108,20 @@ Jede Lampe wird einzeln hinzugefügt. Die letzten Zeichen des Namens sind das En
 | **Übergangsschritte pro Sekunde** | Wie fein ein Übergang unterteilt ist | 5–40 | 30 |
 | **Farbreihenfolge** | Korrigiert Lampen, die Rot, Grün und Blau vertauschen. Die Lampe merkt sie sich. | RGB, RBG, GRB, GBR, BRG, BGR | |
 | **Fehlermeldungen anzeigen** | Zeigt eine Meldung in Home Assistant, wenn die Lampe nicht erreichbar ist. Im Protokoll steht sie immer. | an/aus | aus |
+| **Signalstärke** | Wie gut die Lampe empfangen wird, jede Minute aktualisiert. Das Attribut *Empfänger* nennt den Proxy oder Adapter. | dBm | |
+| **Empfang** | Dasselbe in Worten, siehe unten | | |
+
+Beide Sensoren betrachten den besten Empfänger, der die Lampe auch **schalten** kann. Shellys zählen nicht.
+
+| Empfang | Signalstärke | |
+|---|---|---|
+| Sehr gut | -65 dBm oder besser | |
+| Gut | -66 bis -75 dBm | |
+| Grenzwertig | -76 bis -79 dBm | Schalten kann ab und zu scheitern |
+| Schwach | -80 dBm oder weniger | Verbindungen scheitern oft, Proxy näher stellen |
+| Nicht erreichbar | | Kein Empfänger, der schalten kann, hört die Lampe |
+
+Solange Home Assistant mit einer Lampe verbunden ist, sendet sie nichts, und der letzte Wert bleibt stehen.
 
 Welche Entitäten es gibt, hängt von der Lampe ab. Eine rein weiße Lampe hat zum Beispiel keine Farbreihenfolge.
 

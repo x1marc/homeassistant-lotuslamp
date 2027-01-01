@@ -25,6 +25,18 @@
       "show_errors": {
         "default": "mdi:message-alert-outline"
       }
+    },
+    "sensor": {
+      "reception": {
+        "default": "mdi:signal",
+        "state": {
+          "very_good": "mdi:signal-cellular-3",
+          "good": "mdi:signal-cellular-2",
+          "borderline": "mdi:signal-cellular-1",
+          "weak": "mdi:signal-cellular-outline",
+          "unreachable": "mdi:signal-off"
+        }
+      }
     }
   }
 }
