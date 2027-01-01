@@ -32,7 +32,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Add the sensors."""
-    async_add_entities([SignalStrength(entry), Reception(entry)])
+    async_add_entities([SignalStrength(entry), Reception(entry), Receiver(entry)])
 
 
 class ReceptionSensor(LotusLampEntity, SensorEntity):
@@ -90,3 +90,14 @@ class Reception(ReceptionSensor):
         if signal.rssi >= _GOOD_SIGNAL:
             return "good"
         return "borderline" if signal.rssi > WEAK_SIGNAL else "weak"
+
+
+class Receiver(ReceptionSensor):
+    """The proxy or adapter that is connected, otherwise the best one in range."""
+
+    _attr_translation_key = "receiver"
+
+    @property
+    def native_value(self) -> str | None:
+        """Return its name."""
+        return self._device.receiver

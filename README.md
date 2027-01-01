@@ -110,8 +110,10 @@ Every lamp is added on its own. The last characters of the name are the end of i
 | **Show error messages** | Shows a message in Home Assistant when the lamp cannot be reached. The log always has it. | on/off | off |
 | **Signal strength** | How well the lamp is received, updated every minute. The attribute *Receiver* names the proxy or adapter. | dBm | |
 | **Reception** | The same in words, see below | | |
+| **Bluetooth receiver** | The proxy or adapter that is connected to the lamp. Without a connection, the one with the best reception. | | |
+| **Connection** | Whether Home Assistant is connected to the lamp right now. It disconnects 30 seconds after the last command. | | |
 
-Both sensors look at the best receiver that can also **switch** the lamp. Shellys do not count.
+Signal strength and reception look at the best receiver that can also **switch** the lamp. Shellys do not count.
 
 | Reception | Signal strength | |
 |---|---|---|

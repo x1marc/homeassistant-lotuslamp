@@ -36,6 +36,17 @@
           "weak": "mdi:signal-cellular-outline",
           "unreachable": "mdi:signal-off"
         }
+      },
+      "receiver": {
+        "default": "mdi:bluetooth"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "default": "mdi:bluetooth-off",
+        "state": {
+          "on": "mdi:bluetooth-connect"
+        }
       }
     }
   }

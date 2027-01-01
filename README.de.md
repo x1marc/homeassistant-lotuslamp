@@ -110,8 +110,10 @@ Jede Lampe wird einzeln hinzugefügt. Die letzten Zeichen des Namens sind das En
 | **Fehlermeldungen anzeigen** | Zeigt eine Meldung in Home Assistant, wenn die Lampe nicht erreichbar ist. Im Protokoll steht sie immer. | an/aus | aus |
 | **Signalstärke** | Wie gut die Lampe empfangen wird, jede Minute aktualisiert. Das Attribut *Empfänger* nennt den Proxy oder Adapter. | dBm | |
 | **Empfang** | Dasselbe in Worten, siehe unten | | |
+| **Bluetooth-Empfänger** | Der Proxy oder Adapter, der mit der Lampe verbunden ist. Ohne Verbindung der mit dem besten Empfang. | | |
+| **Verbindung** | Ob Home Assistant gerade mit der Lampe verbunden ist. 30 Sekunden nach dem letzten Befehl trennt es sich. | | |
 
-Beide Sensoren betrachten den besten Empfänger, der die Lampe auch **schalten** kann. Shellys zählen nicht.
+Signalstärke und Empfang betrachten den besten Empfänger, der die Lampe auch **schalten** kann. Shellys zählen nicht.
 
 | Empfang | Signalstärke | |
 |---|---|---|

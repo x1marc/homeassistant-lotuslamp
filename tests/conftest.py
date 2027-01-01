@@ -21,6 +21,12 @@ ADDRESS = "BE:00:00:00:12:34"
 NAME = "ELK-BLEDOM 7F"
 
 
+def _scanner(name: str) -> SimpleNamespace:
+    """Return a receiver; the real ones also have the address in their name."""
+    source = {"near": "AA:00:00:00:00:01", "far": "AA:00:00:00:00:02"}[name]
+    return SimpleNamespace(name=f"{name} ({source})", source=source, connectable=True)
+
+
 class FakeLamp:
     """The Bluetooth layer around a lamp, and everything the lamp received."""
 
@@ -29,6 +35,7 @@ class FakeLamp:
         self.present = True
         self.can_connect = True
         self.rssi = -60
+        self.connects_through = "near"
         self.connect_error: Exception | None = None
         self.failing_writes = 0
         self.has_characteristic = True
@@ -75,6 +82,7 @@ class FakeLamp:
             raise self.connect_error
         self.on_disconnect = args[0]
         self.connections += 1
+        self._connected_scanner = _scanner(self.connects_through)
         self.is_connected = True
         return self
 
@@ -146,7 +154,7 @@ def lamp() -> Generator[FakeLamp]:
             f"{base}.bluetooth.async_scanner_devices_by_address",
             lambda hass, address, connectable=True: [
                 SimpleNamespace(
-                    scanner=SimpleNamespace(name=name, connectable=True),
+                    scanner=_scanner(name),
                     advertisement=SimpleNamespace(rssi=rssi),
                 )
                 for name, rssi in (("far", fake.rssi - 9), ("near", fake.rssi))

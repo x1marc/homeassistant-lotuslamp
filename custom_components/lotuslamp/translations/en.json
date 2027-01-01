@@ -135,6 +135,14 @@
           "weak": "Weak",
           "unreachable": "Unreachable"
         }
+      },
+      "receiver": {
+        "name": "Bluetooth receiver"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
       }
     }
   },

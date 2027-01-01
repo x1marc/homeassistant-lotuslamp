@@ -12,6 +12,7 @@ from .device import LampDevice
 from .protocol import model_from_name
 
 PLATFORMS = [
+    Platform.BINARY_SENSOR,
     Platform.LIGHT,
     Platform.NUMBER,
     Platform.SELECT,

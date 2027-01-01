@@ -20,6 +20,7 @@ from bleak_retry_connector import (
 from homeassistant.components import bluetooth
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.event import async_call_later
 from homeassistant.util import dt as dt_util
 
@@ -120,6 +121,7 @@ class LampDevice:
         self.last_transition: dict[str, Any] = {}
         self.animating = False
         self._signal: Signal | None = None
+        self._connected_receiver: str | None = None
         self._client: BleakClientWithServiceCache | None = None
         self._lock = asyncio.Lock()
         self._cancel_idle: CALLBACK_TYPE | None = None
@@ -142,17 +144,39 @@ class LampDevice:
         The lamp is silent while connected, so the last value stays until then.
         """
         if not self.connected:
-            self._signal = max(
-                (
-                    Signal(seen.advertisement.rssi, seen.scanner.name)
-                    for seen in bluetooth.async_scanner_devices_by_address(
-                        self._hass, self.address, connectable=True
-                    )
+            best = max(
+                bluetooth.async_scanner_devices_by_address(
+                    self._hass, self.address, connectable=True
                 ),
-                key=lambda signal: signal.rssi,
+                key=lambda seen: seen.advertisement.rssi,
                 default=None,
             )
+            self._signal = best and Signal(
+                best.advertisement.rssi, self._receiver_name(best.scanner)
+            )
         return self._signal
+
+    @property
+    def receiver(self) -> str | None:
+        """Return the connected receiver, otherwise the one that would be used."""
+        if self.connected and self._connected_receiver:
+            return self._connected_receiver
+        return self.signal.receiver if self.signal else None
+
+    def _receiver_name(self, scanner: bluetooth.BaseHaScanner) -> str:
+        """Return the name that the user knows, such as that of the ESPHome device."""
+        registry = dr.async_get(self._hass)
+        entry = self._hass.config_entries.async_entry_for_domain_unique_id(
+            bluetooth.DOMAIN, scanner.source
+        )
+        devices = (
+            dr.async_entries_for_config_entry(registry, entry.entry_id) if entry else []
+        )
+        device = devices[0] if devices else None
+        if device and device.via_device_id:
+            device = registry.async_get(device.via_device_id) or device
+        name = (device and (device.name_by_user or device.name)) or scanner.name
+        return name.removesuffix(f" ({scanner.source})")
 
     @callback
     def async_start(self) -> CALLBACK_TYPE:
@@ -290,7 +314,11 @@ class LampDevice:
                 # The cached list may be out of date, read it again next time.
                 await client.clear_cache()
                 raise _MissingCharacteristicError
+            # Home Assistant picks the receiver while connecting
+            scanner = getattr(client, "_connected_scanner", None)
+            self._connected_receiver = scanner and self._receiver_name(scanner)
             self._client = client
+            self._async_notify()
             self.write_properties = list(characteristic.properties)
             # The app does this too; some lamps ignore commands before it.
             now = dt_util.now()
@@ -329,6 +357,7 @@ class LampDevice:
             await client.disconnect()
         except (*BLEAK_RETRY_EXCEPTIONS, BleakError) as err:
             _LOGGER.debug("%s: disconnect failed: %s", self.name, err)
+        self._async_notify()
 
     async def async_disconnect(self) -> None:
         """Close the connection."""
