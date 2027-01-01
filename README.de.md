@@ -107,6 +107,7 @@ Jede Lampe wird einzeln hinzugefügt. Die letzten Zeichen des Namens sind das En
 | **Übergangszeit** | Dauer des Übergangs beim Schalten und beim Ändern von Helligkeit oder Farbe | 0–1 s in Schritten von 0,1 | 0,5 s |
 | **Übergangsschritte pro Sekunde** | Wie fein ein Übergang unterteilt ist | 5–40 | 30 |
 | **Farbreihenfolge** | Korrigiert Lampen, die Rot, Grün und Blau vertauschen. Die Lampe merkt sie sich. | RGB, RBG, GRB, GBR, BRG, BGR | |
+| **Fehlermeldungen anzeigen** | Zeigt eine Meldung in Home Assistant, wenn die Lampe nicht erreichbar ist. Im Protokoll steht sie immer. | an/aus | aus |
 
 Welche Entitäten es gibt, hängt von der Lampe ab. Eine rein weiße Lampe hat zum Beispiel keine Farbreihenfolge.
 
@@ -217,6 +218,8 @@ data:
 - **Mehrere Lampen:** Ein ESPHome-Proxy hält nur wenige Verbindungen gleichzeitig, normalerweise drei. Nimm bei vielen Lampen mehrere Proxys.
 
 ## Hilfe bei Problemen
+
+Reagiert eine Lampe nicht, sieh zuerst unter **Einstellungen → System → Protokolle** nach: Dort steht der Grund. Mit *Fehlermeldungen anzeigen* beim Gerät siehst du ihn direkt im Dashboard. Ist der Schalter aus, laufen auch Automationen und Skripte nach einem fehlgeschlagenen Befehl weiter; ist er an, brechen sie dort ab.
 
 | Problem | Was hilft |
 |---|---|

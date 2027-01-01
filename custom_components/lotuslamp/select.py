@@ -9,7 +9,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
 from . import LotusLampConfigEntry, protocol
-from .entity import LotusLampEntity
+from .entity import LotusLampEntity, log_lamp_errors
 
 PARALLEL_UPDATES = 1
 
@@ -43,6 +43,7 @@ class ChannelOrder(LotusLampEntity, RestoreEntity, SelectEntity):
         if (last := await self.async_get_last_state()) and last.state in self.options:
             self._attr_current_option = last.state
 
+    @log_lamp_errors
     async def async_select_option(self, option: str) -> None:
         """Send a new order."""
         await self._device.async_send(

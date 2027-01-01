@@ -104,6 +104,8 @@ class LampDevice:
         self.effect_speed = DEFAULT_SPEED
         self.transition = DEFAULT_TRANSITION
         self.step_rate = DEFAULT_STEP_RATE
+        # Whether failed commands are shown to the user, they are always logged
+        self.show_errors = False
         # For the diagnostics
         self.write_properties: list[str] = []
         self.last_transition: dict[str, Any] = {}

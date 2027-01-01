@@ -107,6 +107,7 @@ Every lamp is added on its own. The last characters of the name are the end of i
 | **Transition time** | Duration of the transition when switching and changing brightness or colour | 0–1 s, in steps of 0.1 | 0.5 s |
 | **Transition steps per second** | How finely a transition is divided | 5–40 | 30 |
 | **Colour order** | Corrects lamps that mix up red, green and blue. The lamp remembers it. | RGB, RBG, GRB, GBR, BRG, BGR | |
+| **Show error messages** | Shows a message in Home Assistant when the lamp cannot be reached. The log always has it. | on/off | off |
 
 Which entities you get depends on the lamp. A pure white lamp has no colour order, for example.
 
@@ -217,6 +218,8 @@ data:
 - **Several lamps:** an ESPHome proxy can only hold a few connections at the same time, three by default. With many lamps, use more proxies.
 
 ## Troubleshooting
+
+If a lamp does not react, look at **Settings → System → Logs** first: the reason is there. Turn on *Show error messages* at the device to see it directly on the dashboard. While it is off, automations and scripts also continue after a failed command; while it is on, they stop there.
 
 | Problem | What helps |
 |---|---|

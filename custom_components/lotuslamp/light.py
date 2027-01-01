@@ -30,7 +30,7 @@ from .animations import ANIMATIONS, Color, frames, mix
 from .const import MAX_KELVIN, MIN_KELVIN
 from .device import LampError
 from .effects import effects_for
-from .entity import LotusLampEntity
+from .entity import LotusLampEntity, log_lamp_errors
 from .protocol import Kind
 
 PARALLEL_UPDATES = 1
@@ -306,6 +306,7 @@ class LotusLampLight(LotusLampEntity, RestoreEntity, LightEntity):
             return protocol.white(model, percent)
         return None
 
+    @log_lamp_errors
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Switch on and apply the wanted colour, brightness or effect."""
         model = self._device.model
@@ -399,6 +400,7 @@ class LotusLampLight(LotusLampEntity, RestoreEntity, LightEntity):
             self._start_fade(target, rgb if fade_color else None, seconds)
         self.async_write_ha_state()
 
+    @log_lamp_errors
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Switch off, after fading out if there is a transition."""
         model = self._device.model

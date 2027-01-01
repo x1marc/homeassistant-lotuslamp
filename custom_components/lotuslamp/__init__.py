@@ -11,7 +11,7 @@ from .const import DOMAIN
 from .device import LampDevice
 from .protocol import model_from_name
 
-PLATFORMS = [Platform.LIGHT, Platform.NUMBER, Platform.SELECT]
+PLATFORMS = [Platform.LIGHT, Platform.NUMBER, Platform.SELECT, Platform.SWITCH]
 
 type LotusLampConfigEntry = ConfigEntry[LampDevice]
 

@@ -170,4 +170,6 @@ async def entry(hass: Any, lamp: FakeLamp, lamp_name: str) -> MockConfigEntry:
     await hass.async_block_till_done()
     # Transitions have their own tests
     config_entry.runtime_data.transition = 0
+    # Most tests want to see what went wrong
+    config_entry.runtime_data.show_errors = True
     return config_entry

@@ -111,6 +111,11 @@
           "bgr": "BGR"
         }
       }
+    },
+    "switch": {
+      "show_errors": {
+        "name": "Fehlermeldungen anzeigen"
+      }
     }
   },
   "exceptions": {

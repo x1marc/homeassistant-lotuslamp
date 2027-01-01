@@ -9,7 +9,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import LotusLampConfigEntry, protocol
 from .const import DEFAULT_SPEED, DEFAULT_STEP_RATE, DEFAULT_TRANSITION, MAX_TRANSITION
-from .entity import LotusLampEntity
+from .entity import LotusLampEntity, log_lamp_errors
 
 PARALLEL_UPDATES = 1
 
@@ -63,6 +63,7 @@ class EffectSpeed(LampNumber):
     def _remember(self, value: float) -> None:
         self._attr_native_value = self._device.effect_speed = int(value)
 
+    @log_lamp_errors
     async def async_set_native_value(self, value: float) -> None:
         """Send a new speed. Animations of Home Assistant read it themselves."""
         if not self._device.animating:

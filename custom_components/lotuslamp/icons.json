@@ -20,6 +20,11 @@
       "channel_order": {
         "default": "mdi:palette"
       }
+    },
+    "switch": {
+      "show_errors": {
+        "default": "mdi:message-alert-outline"
+      }
     }
   }
 }

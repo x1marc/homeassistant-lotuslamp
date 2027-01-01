@@ -2,10 +2,35 @@
 
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable
+from functools import wraps
+import logging
+from typing import Any, Concatenate
+
 from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH, DeviceInfo
 from homeassistant.helpers.entity import Entity
 
 from . import LotusLampConfigEntry
+from .device import LampError
+
+_LOGGER = logging.getLogger(__name__)
+
+
+def log_lamp_errors[EntityT: LotusLampEntity, **P](
+    action: Callable[Concatenate[EntityT, P], Awaitable[None]],
+) -> Callable[Concatenate[EntityT, P], Awaitable[Any]]:
+    """Log when the lamp cannot be reached, and show it only if the user wants that."""
+
+    @wraps(action)
+    async def wrapper(self: EntityT, *args: P.args, **kwargs: P.kwargs) -> None:
+        try:
+            await action(self, *args, **kwargs)
+        except LampError as err:
+            _LOGGER.warning("%s", err)
+            if self._device.show_errors:
+                raise
+
+    return wrapper
 
 
 class LotusLampEntity(Entity):
